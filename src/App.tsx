@@ -1,3 +1,4 @@
+import { Navigation } from "@app/navigation";
 import {
   HostGrotesk_400Regular,
   HostGrotesk_500Medium,
@@ -7,8 +8,6 @@ import {
 import React from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-
-import { Greetings } from "@ui/screens/Greetings";
 
 export function App() {
   const [isFontsLoaded] = useFonts({
@@ -24,7 +23,7 @@ export function App() {
   return (
     <GestureHandlerRootView>
       <SafeAreaProvider>
-        <Greetings />
+        <Navigation />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
