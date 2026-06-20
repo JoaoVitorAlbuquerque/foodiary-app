@@ -1,5 +1,5 @@
 // import { useNavigation } from '@react-navigation/native';
-import React from "react";
+import React, { useRef } from "react";
 import { ImageBackground, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -11,9 +11,12 @@ import { Logo } from "@ui/components/Logo";
 import { SignInBottomSheet } from "@ui/components/SignInBottomSheet";
 import { theme } from "@ui/styles/theme";
 
+import { ISignInBottomSheet } from "@ui/components/SignInBottomSheet/ISignInBottomSheet";
 import { styles } from "./styles";
 
 export function Greetings() {
+  const signInBottomSheetRef = useRef<ISignInBottomSheet>(null);
+
   return (
     <>
       <ImageBackground
@@ -39,7 +42,9 @@ export function Greetings() {
 
               <View style={styles.signInContainer}>
                 <AppText color={theme.colors.white}>Já tem conta?</AppText>
-                <TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => signInBottomSheetRef.current?.open()}
+                >
                   <AppText color={theme.colors.lime[500]} weight="medium">
                     Acesse a sua conta
                   </AppText>
@@ -50,7 +55,7 @@ export function Greetings() {
         </SafeAreaView>
       </ImageBackground>
 
-      <SignInBottomSheet />
+      <SignInBottomSheet ref={signInBottomSheetRef} />
     </>
   );
 }

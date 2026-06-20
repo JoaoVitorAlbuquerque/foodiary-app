@@ -5,6 +5,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/host-grotesk";
 import React from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { Greetings } from "@ui/screens/Greetings";
@@ -21,8 +22,10 @@ export function App() {
   }
 
   return (
-    <SafeAreaProvider>
-      <Greetings />
-    </SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
+        <Greetings />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
