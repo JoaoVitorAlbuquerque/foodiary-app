@@ -8,6 +8,7 @@ import greetingsBg from "@ui/assets/greetings-bg/image.jpg";
 import { AppText } from "@ui/components/AppText";
 import { Button } from "@ui/components/Button";
 import { Logo } from "@ui/components/Logo";
+import { SignInBottomSheet } from "@ui/components/SignInBottomSheet";
 import { theme } from "@ui/styles/theme";
 
 import { styles } from "./styles";
@@ -49,7 +50,7 @@ export function Greetings() {
         </SafeAreaView>
       </ImageBackground>
 
-      {/* <SignInBottomSheet ref={signInBottomSheetRef} /> */}
+      <SignInBottomSheet />
     </>
   );
 }
