@@ -2,12 +2,13 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "grey",
+    paddingHorizontal: 24,
   },
-  contentContainer: {
-    flex: 1,
-    padding: 36,
-    alignItems: "center",
+  heading: {
+    letterSpacing: -0.32,
+  },
+  form: {
+    gap: 32,
+    marginTop: 24,
   },
 });
