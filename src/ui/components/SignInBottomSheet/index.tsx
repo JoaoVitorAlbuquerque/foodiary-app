@@ -1,6 +1,7 @@
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
+  BottomSheetTextInput,
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
 
@@ -19,7 +20,8 @@ interface ISignInBottomSheetProps {
 }
 
 export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
-  const { bottom, bottomSheetModalRef } = useSignInBottomSheetController(ref);
+  const { bottom, bottomSheetModalRef, passwordInputRef, handleSubmit } =
+    useSignInBottomSheetController(ref);
 
   return (
     <BottomSheetModalProvider>
@@ -31,20 +33,31 @@ export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
 
           <View style={styles.form}>
             <FormGroup label="E-mail">
-              <Input />
+              <Input
+                InputComponent={BottomSheetTextInput}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="email"
+                returnKeyType="next"
+                onSubmitEditing={() => passwordInputRef.current?.focus()}
+              />
             </FormGroup>
 
             <FormGroup label="Senha">
-              <Input />
+              <Input
+                ref={passwordInputRef}
+                InputComponent={BottomSheetTextInput}
+                secureTextEntry
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="current-password"
+                returnKeyType="done"
+                onSubmitEditing={handleSubmit}
+              />
             </FormGroup>
 
-            <Button
-              onPress={() => {}}
-              // isLoading={form.formState.isSubmitting}
-              // disabled={isLoading}
-            >
-              Entrar
-            </Button>
+            <Button onPress={handleSubmit}>Entrar</Button>
           </View>
         </BottomSheetView>
       </BottomSheetModal>
