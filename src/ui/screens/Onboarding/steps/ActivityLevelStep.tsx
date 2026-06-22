@@ -2,17 +2,21 @@ import { View } from "react-native";
 
 import { AppText } from "@ui/components/AppText";
 import { Button } from "@ui/components/Button";
-import { OnboardingStackScreenProps } from "../OnboardingStack";
+import { useOnboarding } from "../context/useOnboarding";
 
-export function ActivityLevelStep({
-  navigation,
-}: OnboardingStackScreenProps<"ActivityLevel">) {
+export function ActivityLevelStep() {
+  const { currentStepIndex, nextStep, previousStep } = useOnboarding();
+
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
       <AppText size="3xl" weight="semiBold">
         ActivityLevelStep
       </AppText>
-      <Button onPress={() => navigation.navigate("Goal")}>Próximo</Button>
+
+      <View>
+        <AppText>{currentStepIndex}</AppText>
+        <Button onPress={nextStep}>Avançar</Button>
+      </View>
     </View>
   );
 }
