@@ -50,7 +50,7 @@ export function OnboardingStack() {
       <NavigationContainer ref={onboardingNavigation}>
         <Stack.Navigator
           screenOptions={{ headerShown: false }}
-          initialRouteName="ActivityLevel"
+          initialRouteName="Goal"
         >
           <Stack.Screen name="ActivityLevel" component={ActivityLevelStep} />
           <Stack.Screen name="BirthDate" component={BirthDateStep} />
