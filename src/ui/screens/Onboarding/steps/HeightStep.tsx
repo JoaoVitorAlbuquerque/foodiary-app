@@ -6,7 +6,7 @@ import { Input } from "@ui/components/Input";
 import { theme } from "@ui/styles/theme";
 
 import { formatDecimal } from "@ui/utils/formatDecimal";
-import { useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
 import {
   Step,
   StepContent,
@@ -16,11 +16,19 @@ import {
   StepTitle,
 } from "../components/Step";
 import { useOnboarding } from "../context/useOnboarding";
+import { OnboardingSchema } from "../schema";
 
 export function HeightStep() {
   const { nextStep } = useOnboarding();
+  const form = useFormContext<OnboardingSchema>();
 
-  const [value, setValue] = useState("");
+  async function handleNextStep() {
+    const isValid = await form.trigger("height");
+
+    if (isValid) {
+      nextStep();
+    }
+  }
 
   return (
     <Step>
@@ -30,24 +38,33 @@ export function HeightStep() {
       </StepHeader>
 
       <StepContent position="center">
-        <FormGroup
-          label="Altura"
-          style={{ width: "100%" }}
-          // error={fieldState.error?.message}
-        >
-          <Input
-            autoFocus
-            placeholder="175"
-            keyboardType="numeric"
-            formatter={formatDecimal}
-            value={value}
-            onChangeText={setValue}
-          />
-        </FormGroup>
+        <Controller
+          control={form.control}
+          name="height"
+          render={({ field, fieldState }) => (
+            <FormGroup
+              label="Altura"
+              style={{ width: "100%" }}
+              error={fieldState.error?.message}
+            >
+              <Input
+                autoFocus
+                placeholder="175"
+                keyboardType="numeric"
+                formatter={formatDecimal}
+                value={field.value}
+                onChangeText={(value) => {
+                  field.onChange(value);
+                  form.trigger("height");
+                }}
+              />
+            </FormGroup>
+          )}
+        />
       </StepContent>
 
       <StepFooter>
-        <Button size="icon" onPress={nextStep}>
+        <Button size="icon" onPress={handleNextStep}>
           <ArrowRightIcon size={20} color={theme.colors.black[700]} />
         </Button>
       </StepFooter>
