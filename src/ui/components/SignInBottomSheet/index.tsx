@@ -48,6 +48,7 @@ export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
                     onSubmitEditing={() => passwordInputRef.current?.focus()}
                     value={value}
                     onChangeText={onChange}
+                    disabled={form.formState.isSubmitting}
                   />
                 </FormGroup>
               )}
@@ -69,12 +70,19 @@ export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
                     onSubmitEditing={handleSubmit}
                     value={value}
                     onChangeText={onChange}
+                    disabled={form.formState.isSubmitting}
                   />
                 </FormGroup>
               )}
             />
 
-            <Button onPress={handleSubmit}>Entrar</Button>
+            <Button
+              onPress={handleSubmit}
+              isLoading={form.formState.isSubmitting}
+              // disabled={}
+            >
+              Entrar
+            </Button>
           </View>
         </BottomSheetView>
       </BottomSheetModal>

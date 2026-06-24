@@ -1,5 +1,7 @@
+import { AuthService } from "@app/services/AuthService";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
 import React, { useImperativeHandle, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { Alert } from "react-native";
@@ -31,8 +33,15 @@ export function useSignInBottomSheetController(
     [],
   );
 
-  const handleSubmit = form.handleSubmit((formData) => {
-    Alert.alert(`E-mail: ${formData.email} - Senha: ${formData.password}`);
+  const handleSubmit = form.handleSubmit(async (data) => {
+    try {
+      const response = await AuthService.signIn(data);
+      Alert.alert(`${JSON.stringify(response, null, 2)}`);
+    } catch (error) {
+      if (isAxiosError(error)) {
+        Alert.alert("Oops!", "As credenciais informadas são inválidas");
+      }
+    }
   });
 
   return {
