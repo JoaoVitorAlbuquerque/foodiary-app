@@ -1,8 +1,7 @@
 import { useAuth } from "@app/contexts/AuthContext/useAuth";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { isAxiosError } from "axios";
-import React, { useImperativeHandle, useRef } from "react";
+import React, { useImperativeHandle, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Alert } from "react-native";
 import { TextInput } from "react-native-gesture-handler";
@@ -17,6 +16,7 @@ export function useSignInBottomSheetController(
   const { bottom } = useSafeAreaInsets();
   const passwordInputRef = useRef<TextInput>(null);
   const { signIn } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm({
     resolver: zodResolver(signInSchema),
@@ -36,11 +36,11 @@ export function useSignInBottomSheetController(
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
+      setIsLoading(true);
       await signIn(data);
     } catch (error) {
-      if (isAxiosError(error)) {
-        Alert.alert("Oops!", "As credenciais informadas são inválidas");
-      }
+      setIsLoading(false);
+      Alert.alert("Oops!", "As credenciais informadas são inválidas");
     }
   });
 
@@ -50,5 +50,6 @@ export function useSignInBottomSheetController(
     passwordInputRef,
     form,
     handleSubmit,
+    isLoading,
   };
 }

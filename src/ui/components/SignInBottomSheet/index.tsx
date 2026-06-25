@@ -21,8 +21,14 @@ interface ISignInBottomSheetProps {
 }
 
 export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
-  const { bottom, bottomSheetModalRef, passwordInputRef, form, handleSubmit } =
-    useSignInBottomSheetController(ref);
+  const {
+    bottom,
+    bottomSheetModalRef,
+    passwordInputRef,
+    form,
+    isLoading,
+    handleSubmit,
+  } = useSignInBottomSheetController(ref);
 
   return (
     <BottomSheetModalProvider>
@@ -79,7 +85,7 @@ export function SignInBottomSheet({ ref }: ISignInBottomSheetProps) {
             <Button
               onPress={handleSubmit}
               isLoading={form.formState.isSubmitting}
-              // disabled={}
+              disabled={isLoading}
             >
               Entrar
             </Button>
