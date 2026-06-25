@@ -1,6 +1,6 @@
 import { Alert, TextInput, View } from "react-native";
 
-import { AuthService } from "@app/services/AuthService";
+import { useAuth } from "@app/contexts/AuthContext/useAuth";
 import { ErrorCode } from "@app/types/ErrorCode";
 import { Button } from "@ui/components/Button";
 import { FormGroup } from "@ui/components/FormGroup";
@@ -22,6 +22,7 @@ export function CreateAccountStep() {
   const emailInputRef = useRef<TextInput>(null);
   const passwordInputRef = useRef<TextInput>(null);
   const confirmPasswordInputRef = useRef<TextInput>(null);
+  const { signUp } = useAuth();
 
   const form = useFormContext<OnboardingSchema>();
 
@@ -29,7 +30,7 @@ export function CreateAccountStep() {
     try {
       const birthDate = data.birthDate.toISOString().split("T")[0];
 
-      const response = await AuthService.signUp({
+      await signUp({
         account: {
           email: data.account.email,
           password: data.account.password,
@@ -44,22 +45,6 @@ export function CreateAccountStep() {
           weight: Number(data.weight),
         },
       });
-
-      // await signUp({
-      //   account: {
-      //     email: data.account.email,
-      //     password: data.account.password,
-      //   },
-      //   profile: {
-      //     name: data.account.name,
-      //     activityLevel: data.activityLevel,
-      //     birthDate,
-      //     gender: data.gender,
-      //     goal: data.goal,
-      //     height: Number(data.height),
-      //     weight: Number(data.weight),
-      //   },
-      // });
     } catch (error) {
       if (
         isAxiosError(error) &&

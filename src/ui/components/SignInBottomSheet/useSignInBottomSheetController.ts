@@ -1,4 +1,4 @@
-import { AuthService } from "@app/services/AuthService";
+import { useAuth } from "@app/contexts/AuthContext/useAuth";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
@@ -16,12 +16,13 @@ export function useSignInBottomSheetController(
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
   const { bottom } = useSafeAreaInsets();
   const passwordInputRef = useRef<TextInput>(null);
+  const { signIn } = useAuth();
 
   const form = useForm({
     resolver: zodResolver(signInSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: "joaovitorparussoloalbuquerque@gmail.com",
+      password: "123456789",
     },
   });
 
@@ -35,8 +36,7 @@ export function useSignInBottomSheetController(
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
-      const response = await AuthService.signIn(data);
-      Alert.alert(`${JSON.stringify(response, null, 2)}`);
+      await signIn(data);
     } catch (error) {
       if (isAxiosError(error)) {
         Alert.alert("Oops!", "As credenciais informadas são inválidas");
