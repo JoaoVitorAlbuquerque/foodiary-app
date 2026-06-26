@@ -26,6 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async () => {
     Service.removeAccessToken();
+    Service.removeRefreshTokenHandler();
 
     queryClient.clear();
     forceRender();
@@ -36,6 +37,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const setupAuth = useCallback(
     async (tokens: ISetupAuthParams) => {
       Service.setAccessToken(tokens.accessToken);
+      Service.setRefreshTokenHandler(async () => {
+        try {
+          const storedTokens = await AuthTokensManager.load();
+          if (!storedTokens) {
+            throw new Error("Tokens not found");
+          }
+
+          const newTokens = await AuthService.refresh({
+            refreshToken: storedTokens.refreshToken,
+          });
+
+          Service.setAccessToken(newTokens.accessToken);
+          await AuthTokensManager.save(newTokens);
+        } catch (error) {
+          signOut();
+          throw error;
+        }
+      });
 
       await loadAccount();
 
@@ -63,6 +82,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = useCallback(async (payload: AuthService.SignInPayload) => {
     const tokens = await AuthService.signIn(payload);
+
+    setSignedUp(true);
     await AuthTokensManager.save(tokens);
     await setupAuth(tokens);
   }, []);
@@ -79,7 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ signedIn: !!account, signIn, signUp, signOut }}
+      value={{ signedIn: !!account, signedUp, signIn, signUp, signOut }}
     >
       {children}
     </AuthContext.Provider>
