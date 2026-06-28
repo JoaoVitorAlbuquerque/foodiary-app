@@ -5,6 +5,7 @@ import {
   NativeStackScreenProps,
 } from "@react-navigation/native-stack";
 import { Home } from "@ui/screens/Home";
+import { MealDetails } from "@ui/screens/MealDetails";
 
 type AppStackParamList = {
   Home: undefined;
@@ -30,8 +31,8 @@ export function AppStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Home" component={Home} />
-      {/* <Stack.Screen name="MealDetails" component={MealDetails} />
-      <Stack.Screen name="EditGoals" component={EditGoals} />
+      <Stack.Screen name="MealDetails" component={MealDetails} />
+      {/* <Stack.Screen name="EditGoals" component={EditGoals} />
       <Stack.Screen name="EditProfile" component={EditProfile} /> */}
     </Stack.Navigator>
   );

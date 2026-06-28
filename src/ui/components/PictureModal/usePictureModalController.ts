@@ -1,8 +1,11 @@
 import { useCreateMeal } from "@app/hooks/mutations/useCreateMeal";
 import { useMeal } from "@app/hooks/queries/useMeal";
+import { AppStackNavigationProps } from "@app/navigation/AppStack";
 import { MealStatus } from "@app/types/Meal";
+import { useNavigation } from "@react-navigation/native";
+import { useQueryClient } from "@tanstack/react-query";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 
 interface IUsePictureModalControllerParams {
@@ -18,17 +21,19 @@ export function usePictureModalController({
   const cameraRef = useRef<CameraView>(null);
   const [photoUri, setPhotoUri] = useState<null | string>(null);
 
-  // const queryClient = useQueryClient();
+  const { navigate } = useNavigation<AppStackNavigationProps>();
 
-  // const memoizedOnClose = useRef(onClose);
-  // useLayoutEffect(() => {
-  //   memoizedOnClose.current = onClose;
-  // }, [onClose]);
+  const queryClient = useQueryClient();
 
-  // const memoizedOnCreate = useRef(onCreate);
-  // useLayoutEffect(() => {
-  //   memoizedOnCreate.current = onCreate;
-  // }, [onCreate]);
+  const memoizedOnClose = useRef(onClose);
+  useLayoutEffect(() => {
+    memoizedOnClose.current = onClose;
+  }, [onClose]);
+
+  const memoizedOnCreate = useRef(onCreate);
+  useLayoutEffect(() => {
+    memoizedOnCreate.current = onCreate;
+  }, [onCreate]);
 
   const {
     createMeal,
@@ -50,14 +55,12 @@ export function usePictureModalController({
     }
 
     if (meal?.status === MealStatus.SUCCESS) {
-      Alert.alert("Deu Boaa!!");
-      // memoizedOnClose.current();
-      // memoizedOnCreate.current?.();
-      // queryClient.invalidateQueries({ queryKey: ["meals"] });
-      // navigate('MealDetails', { mealId: meal.id });
+      memoizedOnClose.current();
+      memoizedOnCreate.current?.();
+      queryClient.invalidateQueries({ queryKey: ["meals"] });
+      navigate("MealDetails", { mealId: meal.id });
     }
-  }, [meal?.status, meal?.id]);
-  // }, [meal?.status, meal?.id, navigate, queryClient]);
+  }, [meal?.status, meal?.id, navigate, queryClient]);
 
   async function handleTakePicture() {
     if (!cameraRef.current) {
