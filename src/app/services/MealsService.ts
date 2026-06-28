@@ -22,39 +22,39 @@ export class MealsService extends Service {
     };
   }
 
-  // static async getMealById(
-  //   id: string,
-  // ): Promise<MealsService.GetMealByIdResponse> {
-  //   const { data } = await this.client.get<MealsService.GetMealByIdResponse>(
-  //     `/meals/${id}`,
-  //   );
+  static async getMealById(
+    id: string,
+  ): Promise<MealsService.GetMealByIdResponse> {
+    const { data } = await this.client.get<MealsService.GetMealByIdResponse>(
+      `/meals/${id}`,
+    );
 
-  //   return {
-  //     meal: {
-  //       ...data.meal,
-  //       createdAt: new Date(data.meal.createdAt),
-  //     },
-  //   };
-  // }
+    return {
+      meal: {
+        ...data.meal,
+        createdAt: new Date(data.meal.createdAt),
+      },
+    };
+  }
 
-  // static async createMeal(
-  //   payload: MealsService.CreateMealPayload,
-  // ): Promise<MealsService.CreateMealResponse> {
-  //   const { data } = await this.client.post('/meals', payload);
+  static async createMeal(
+    payload: MealsService.CreateMealPayload,
+  ): Promise<MealsService.CreateMealResponse> {
+    const { data } = await this.client.post("/meals", payload);
 
-  //   await this.uploadPresignedPOST({
-  //     uploadSignature: data.uploadSignature,
-  //     file: {
-  //       type: payload.file.type,
-  //       uri: payload.file.uri,
-  //       name: payload.file.name,
-  //     },
-  //   });
+    await this.uploadPresignedPOST({
+      uploadSignature: data.uploadSignature,
+      file: {
+        type: payload.file.type,
+        uri: payload.file.uri,
+        name: payload.file.name,
+      },
+    });
 
-  //   return {
-  //     mealId: data.mealId,
-  //   };
-  // }
+    return {
+      mealId: data.mealId,
+    };
+  }
 }
 
 export namespace MealsService {
