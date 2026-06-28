@@ -3,6 +3,7 @@ import { CameraIcon, LucideIcon, MicIcon } from "lucide-react-native";
 import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { AppText } from "../AppText";
+import { AudioModal } from "../AudioModal";
 import { styles } from "./styles";
 
 interface ICreateMealOptionsProps {
@@ -16,7 +17,7 @@ export function CreateMealOptions({
 }: ICreateMealOptionsProps) {
   const [currentVisibleModal, setCurrentVisibleModal] = useState<
     null | "audio" | "picture"
-  >(null);
+  >("picture");
 
   function handleOpenModal(modal: "audio" | "picture") {
     setCurrentVisibleModal(modal);
@@ -28,6 +29,12 @@ export function CreateMealOptions({
 
   return (
     <View style={styles.container}>
+      <AudioModal
+        visible={currentVisibleModal === "audio"}
+        onClose={handleCloseModal}
+        onCreate={onCreate}
+      />
+
       <OptionButton
         icon={MicIcon}
         label="Áudio"
