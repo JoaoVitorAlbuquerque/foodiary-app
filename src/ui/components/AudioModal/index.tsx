@@ -24,7 +24,7 @@ export function AudioModal({ visible, onClose, onCreate }: IAudioModalProps) {
     handleStopRecording,
     handleTryAgain,
     handleConfirm,
-  } = useAudioModalController();
+  } = useAudioModalController({ onClose, onCreate });
 
   const isRecording = state === "recording";
 
