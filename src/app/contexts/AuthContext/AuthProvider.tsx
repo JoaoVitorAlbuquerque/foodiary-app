@@ -83,13 +83,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signIn = useCallback(async (payload: AuthService.SignInPayload) => {
     const tokens = await AuthService.signIn(payload);
 
-    setSignedUp(true);
     await AuthTokensManager.save(tokens);
     await setupAuth(tokens);
   }, []);
 
   const signUp = useCallback(async (payload: AuthService.SignUpPayload) => {
     const tokens = await AuthService.signUp(payload);
+
+    setSignedUp(true);
     await AuthTokensManager.save(tokens);
     await setupAuth(tokens);
   }, []);
